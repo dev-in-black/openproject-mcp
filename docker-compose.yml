@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  openproject-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openproject-mcp
+    environment:
+      - OPENPROJECT_URL=${OPENPROJECT_URL}
+      - OPENPROJECT_API_KEY=${OPENPROJECT_API_KEY}
+      - OPENPROJECT_TIMEOUT=${OPENPROJECT_TIMEOUT:-30}
+      - OPENPROJECT_MAX_RETRIES=${OPENPROJECT_MAX_RETRIES:-3}
+    env_file:
+      - .env
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
